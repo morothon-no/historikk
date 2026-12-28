@@ -1102,5 +1102,12 @@ Promise.all([loadData(),MorothonBadges.init()]).then(()=>{
  RECORD_BADGE_IMAGE=MorothonBadges.source('record');
  SHARE_LOGO_IMAGE=MorothonBadges.source('debut');
  init();
+ // Årsoversikten og rekordene flyttes når dataene fyller seksjonene over dem.
+ const fragment=location.hash;
+ if(fragment==='#aar'||fragment==='#rekorder'){
+   requestAnimationFrame(()=>{
+     if(location.hash===fragment) document.getElementById(fragment.slice(1))?.scrollIntoView({block:'start',behavior:'instant'});
+   });
+ }
 }).catch(e=>{$('#loading').innerHTML=`<div><h2>Kunne ikke laste historikken</h2><p>${esc(e.message)}</p><p>Sjekk at <strong>index.html</strong>, JavaScript-filene i <strong>js/</strong> og <strong>data/history.json</strong> er publisert fra samme versjon. Last siden på nytt etter oppdatering.</p></div>`;console.error(e)})</script>
 </body></html>
